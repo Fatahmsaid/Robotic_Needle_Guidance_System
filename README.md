@@ -35,7 +35,7 @@ Deux workspace ros sont à votre disposition :
     - ws_implem : contient les noeuds à lancer sur votre ordinateur
     - ws_implem_pi : contient les noeuds à lancer sur votre Raspberry Pi
 
-Pour copier ce dernier sur votre Raspberry Pi, connectez vous sur le même réseau cf [ce_lien](https://ubuntu.com/download/raspberry-pi), puis copiez depuis votre ordinateur : scp -r ws_implem_pi  nom_utilisateur@adresse_ip:/home/ubuntu/
+Pour copier ce dernier sur votre Raspberry Pi, connectez vous sur le même réseau (cf [ce_lien](https://ubuntu.com/download/raspberry-pi)), puis copiez depuis votre ordinateur : scp -r ws_implem_pi  nom_utilisateur@adresse_ip:/home/ubuntu/
 
 
 ### I.5 Architecture du code
