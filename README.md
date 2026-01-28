@@ -1,4 +1,44 @@
-# Projet Implémentation Fatah Ilyes
+# Projet Implémentation Fatah & Ilyes 
+
+
+
+# Documentation utilisateur - TUTO
+
+
+## I. Préaumbule 
+
+### I.1 Contexte et objectifs du projet
+
+### I.2 Matériel et software Pré requis
+
+### I.3 Structure des dossiers
+
+### I.4 Installation sur votre ordinateur
+
+git clone https://gitlabsu.sorbonne-universite.fr/Ilyes.Elotreuch/projet-implementation-fatah-ilyes.git
+
+### I.5 Architecture du code
+
+#### I.5.1 Architecture du code - Robot - Boussole
+
+#### I.5.2 Architecture du code - Robot - Caméra
+
+
+
+
+## II. Robot - Boussole
+
+Etape 1 : 
+
+Etape 1 : 
+
+
+## III. Robot - Caméra
+
+Etape 1 : 
+
+Etape 1 : 
+
 
 
 
