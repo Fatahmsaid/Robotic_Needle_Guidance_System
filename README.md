@@ -47,14 +47,14 @@ Pour copier ce dernier sur votre Raspberry Pi, connectez vous sur le même rése
 
 
 
-## II. Robot - Boussole
+## II. Utilisation - Robot - Boussole
 
 Etape 1 : 
 
 Etape 2 : 
 
 
-## III. Robot - Caméra
+## III. Utilisation - Robot - Caméra
 
 Etape 1 : 
 
