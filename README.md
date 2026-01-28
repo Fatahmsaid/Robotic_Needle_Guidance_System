@@ -189,47 +189,14 @@ Pour copier ce dernier sur votre Raspberry Pi, connectez vous sur le même rése
 
 ### I.6 Architecture du code
 
-                Raspberry Pi (Ubuntu + ROS2)
-┌──────────────────────────────────────────────────────────┐
-│  I2C /dev/i2c-1                                          │
-│    ├─ IMU (AK09918 + ICM20600) ──> boussole/compass_node  │
-│    │                                pub: /valeur_nord     │
-│    └─ Driver moteur (addr 0x14) <── moteur/* (I2C write)  │
-│                                                          │
-│  GPIO (gpiod gpiochip0)                                  │
-│    └─ Codeur quadrature ──> compteur/affichage_*_v3       │
-│                            pub: /encodeur                 │
-│                                                          │
-│  USB                                                     │
-│    └─ Caméra ──> camera/camera_node_lisse                 │
-│                 pub: /black_pixel_center_pos = [dx,dy]    │
-└──────────────────────────────────────────────────────────┘
+<p align="center">
+  <img src="architecture_projet_implem_1.png" width="500">
+</p>
 
 #### I.6.1 Architecture du code - Robot - Boussole
 
-boussole/compass_node
-  pub  /valeur_nord            (std_msgs/Float32)
-
-compteur/affichage_compteur_reel_node_v3
-  pub  /encodeur               (std_msgs/Float32)
-
-moteur/commande_moteur_boussole_1s
-  sub  /valeur_nord            (std_msgs/Float32)
-  sub  /encodeur               (std_msgs/Float32)
-  └─> envoi commande moteur via I2C (0x14)
 
 #### I.6.2 Architecture du code - Robot - Caméra
-
-camera/camera_node_lisse
-  pub  /black_pixel_center_pos (std_msgs/Int32MultiArray)  # [dx, dy]
-
-compteur/affichage_compteur_reel_node_v3
-  pub  /encodeur              (std_msgs/Float32)
-
-moteur/commande_moteur_camera
-  sub  /black_pixel_center_pos (std_msgs/Int32MultiArray)
-  sub  /encodeur               (std_msgs/Float32)
-  └─> envoi commande moteur via I2C (0x14)
 
 
 ## II. Utilisation - Robot - Boussole
