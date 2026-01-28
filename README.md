@@ -23,26 +23,27 @@
 
 Veuillez vous réferez au cablage sur la photo ci-dessus.
 
-### I.3 Structure des dossiers
+### I.4 Structure des dossiers
 
 Vous devez copier le dépôt gitlab sur votre ordinateur avec :
 
 git clone https://gitlabsu.sorbonne-universite.fr/Ilyes.Elotreuch/projet-implementation-fatah-ilyes.git
 
-### I.4 Installation sur votre ordinateur
+### I.5 Installation sur votre ordinateur
 
-Deux workspace ros sont à votre disposition : 
+Deux workspace ros2 sont à votre disposition : 
+
     - ws_implem : contient les noeuds à lancer sur votre ordinateur
     - ws_implem_pi : contient les noeuds à lancer sur votre Raspberry Pi
 
 Pour copier ce dernier sur votre Raspberry Pi, connectez vous sur le même réseau (cf [ce_lien](https://ubuntu.com/download/raspberry-pi)), puis copiez depuis votre ordinateur : scp -r ws_implem_pi  nom_utilisateur@adresse_ip:/home/ubuntu/
 
 
-### I.5 Architecture du code
+### I.6 Architecture du code
 
-#### I.5.1 Architecture du code - Robot - Boussole
+#### I.6.1 Architecture du code - Robot - Boussole
 
-#### I.5.2 Architecture du code - Robot - Caméra
+#### I.6.2 Architecture du code - Robot - Caméra
 
 
 
