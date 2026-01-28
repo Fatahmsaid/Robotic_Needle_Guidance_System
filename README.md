@@ -11,11 +11,32 @@
 
 ### I.2 Matériel et software Pré requis
 
+ - PC avec ubutnu 24.04 et ros2/jazzy d'installé
+ - Raspberry Pi 3b+ avec ubutnu 24.04 et ros2/jazzy/server d'installé
+ - Module Grove Base Hat pour Raspberry Pi 3B+ et 4B
+ - Commande I2C de 2 moteurs CC Grove
+ - Module IMU 9 DOF Grove
+
+ Pour de plus amples informations sur le matériel, veuillez vous réferez au pdf : Documenation Technique Maquette
+
+### I.3 Cablage
+
+Veuillez vous réferez au cablage sur la photo ci-dessus.
+
 ### I.3 Structure des dossiers
+
+Vous devez copier le dépôt gitlab sur votre ordinateur avec :
+
+git clone https://gitlabsu.sorbonne-universite.fr/Ilyes.Elotreuch/projet-implementation-fatah-ilyes.git
 
 ### I.4 Installation sur votre ordinateur
 
-git clone https://gitlabsu.sorbonne-universite.fr/Ilyes.Elotreuch/projet-implementation-fatah-ilyes.git
+Deux workspace ros sont à votre disposition : 
+    - ws_implem : contient les noeuds à lancer sur votre ordinateur
+    - ws_implem_pi : contient les noeuds à lancer sur votre Raspberry Pi
+
+Pour copier ce dernier sur votre Raspberry Pi, connectez vous sur le même réseau cf [ce_lien](https://ubuntu.com/download/raspberry-pi), puis copiez depuis votre ordinateur : scp -r ws_implem_pi  nom_utilisateur@adresse_ip:/home/ubuntu/
+
 
 ### I.5 Architecture du code
 
@@ -30,14 +51,14 @@ git clone https://gitlabsu.sorbonne-universite.fr/Ilyes.Elotreuch/projet-impleme
 
 Etape 1 : 
 
-Etape 1 : 
+Etape 2 : 
 
 
 ## III. Robot - Caméra
 
 Etape 1 : 
 
-Etape 1 : 
+Etape 2 : 
 
 
 
