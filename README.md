@@ -165,12 +165,37 @@ Deux workspace ros2 sont à votre disposition :
 
 ## II. Utilisation - Robot - Boussole
 
-Etape 1 : source /opt/ros/jazzy/setup.bash et source install/setup.bash
+### Sur l'ordi (simulation) : 
 
-Etape 2 : ros2 launch launcher_pi lancer_boussole_1s.launch.py
+Etape 1 : cd ws_implem
+
+Etape 2 : source /opt/ros/jazzy/setup.bash et source install/setup.bash
+
+Etape 3 : ros2 launch launcher display.launch.py
+
+
+### Sur la raspberry : 
+
+Etape 1 : cd ws_implem_pi
+
+Etape 2 : source /opt/ros/jazzy/setup.bash et source install/setup.bash
+
+Etape 3 : ros2 launch launcher_pi lancer_boussole_1s.launch.py
 
 
 ## III. Utilisation - Robot - Caméra
+
+### Sur l'ordi (simulation) : 
+
+Etape 1 : cd ws_implem
+
+Etape 2 : source /opt/ros/jazzy/setup.bash et source install/setup.bash
+
+Etape 3 : ros2 launch launcher display.launch.py
+
+Etape 4 : ros2 run camera camera_node_lisse.launch.py
+
+### Sur la raspberry : 
 
 Etape 1 : source /opt/ros/jazzy/setup.bash et source install/setup.bash
 
