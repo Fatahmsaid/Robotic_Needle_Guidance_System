@@ -181,6 +181,6 @@ Etape 2 : ros2 launch launcher_pi lancer_camera.launch.py
 Veuillez vous réferez au cablage sur la photo ci-dessus :
 
 <p align="center">
-  <img src="cablage_projet_implementation.png" width="500">
+  <img src="cablage_projet_implementation.jpeg" width="500">
 </p>
 
