@@ -171,7 +171,7 @@ Etape 1 : cd ws_implem
 
 Etape 2 : source /opt/ros/jazzy/setup.bash et source install/setup.bash
 
-Etape 3 : ros2 launch launcher display.launch.py
+Etape 3 : ros2 launch robot_boussole display.launch.py
 
 
 ### Sur la raspberry : 
@@ -191,7 +191,7 @@ Etape 1 : cd ws_implem
 
 Etape 2 : source /opt/ros/jazzy/setup.bash et source install/setup.bash
 
-Etape 3 : ros2 launch launcher display.launch.py
+Etape 3 : ros2 launch robot_boussole display.launch.py
 
 Etape 4 : ros2 run camera camera_node_lisse.launch.py
 
