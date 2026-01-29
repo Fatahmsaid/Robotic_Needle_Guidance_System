@@ -147,9 +147,6 @@ tourne pour ramener dx proche de 0 (deadband),
 
 envoie la commande I2C (0x14).
 
-# Lancer
-
-ros2 launch launcher_pi lancer_camera.launch.py
 
 # Choisir le bon index caméra
 
@@ -190,47 +187,23 @@ Pour copier ce dernier sur votre Raspberry Pi, connectez vous sur le même rése
 ### I.6 Architecture du code
 
 <p align="center">
-  <img src="architecture_projet_implem_1.png" width="500">
+  <img src="architecture_projet_implem_2.png" width="500">
 </p>
-
-#### I.6.1 Architecture du code - Robot - Boussole
-
-
-#### I.6.2 Architecture du code - Robot - Caméra
 
 
 ## II. Utilisation - Robot - Boussole
 
-Etape 1 : 
+Etape 1 : source /opt/ros/jazzy/setup.bash et source install/setup.bash
 
-Etape 2 : 
+Etape 2 : ros2 launch launcher_pi lancer_boussole_1s.launch.py
 
 
 ## III. Utilisation - Robot - Caméra
 
-Etape 1 : 
+Etape 1 : source /opt/ros/jazzy/setup.bash et source install/setup.bash
 
-Etape 2 : 
+Etape 2 : ros2 launch launcher_pi lancer_camera.launch.py
 
-
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlabsu.sorbonne-universite.fr/Ilyes.Elotreuch/projet-implementation-fatah-ilyes.git
-git branch -M main
-git push -uf origin main
 ```
 
 
