@@ -141,13 +141,6 @@ Puis copier sur la Raspberry avec:
 
 `scp -r ws_implem_pi  nom_utilisateur@adresse_ip:/home/ubuntu/`
 
-### Cablage
-
-Veuillez vous réferez au cablage sur la photo ci-dessus :
-
-<p align="center">
-  <img src="cablage_projet_implem.png" width="500">
-</p>
 
 ### Structure des dossiers
 
@@ -182,4 +175,12 @@ Etape 2 : ros2 launch launcher_pi lancer_boussole_1s.launch.py
 Etape 1 : source /opt/ros/jazzy/setup.bash et source install/setup.bash
 
 Etape 2 : ros2 launch launcher_pi lancer_camera.launch.py
+
+### Cablage
+
+Veuillez vous réferez au cablage sur la photo ci-dessus :
+
+<p align="center">
+  <img src="cablage_projet_implementation.png" width="500">
+</p>
 
