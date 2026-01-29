@@ -46,17 +46,17 @@ sudo apt install -y \
 
 ### Préparation Raspberry Pi (I2C + droits)
 
-# 1) Activer I2C
+##### 1) Activer I2C
 
 Vérifier que le bus existe :
 
 `ls -l /dev/i2c-1`
 
-# 2) Scanner l’adresse du driver moteur (attendu : 14) :
+##### 2) Scanner l’adresse du driver moteur (attendu : 14) :
 
 `sudo i2cdetect -y 1`
 
-#2) Accès GPIO (libgpiod)
+##### 3) Accès GPIO (libgpiod)
 
 Selon votre configuration, vous devrez soit :
 
@@ -67,11 +67,11 @@ lancer les nodes avec sudo, ou ajouter l’utilisateur aux groupes qui vont bien
 puis déconnexion/reconnexion (ou reboot)
 
 
-## Utilisation
+### Utilisation
 
-## Mode 1 : Boussole (orientation vers le Nord)
+#### Mode 1 : Boussole (orientation vers le Nord)
 
-# Ce que fait le mode boussole/compass_node :
+##### Ce que fait le mode boussole/compass_node :
 
 initialise l’IMU,
 
@@ -85,16 +85,16 @@ lit l’encodeur en quadrature,
 
 publie un angle (0→360) sur /encodeur (Float32).
 
-# moteur/commande_moteur_boussole_* :
+##### moteur/commande_moteur_boussole_* :
 
 lit /valeur_nord et /encodeur,
 
 envoie une commande I2C au driver moteur (0x14) pour tourner jusqu’à une tolérance.
 
 
-## Mode 2 : Caméra (centrage d’une cible noire)
+#### Mode 2 : Caméra (centrage d’une cible noire)
 
-# Ce que fait le mode camera/camera_node_lisse :
+##### Ce que fait le mode camera/camera_node_lisse :
 
 ouvre une caméra (actuellement cap_.open(2)),
 
@@ -106,7 +106,7 @@ publie [dx, dy] sur /black_pixel_center_pos (Int32MultiArray),
 
 applique un lissage (moyenne glissante).
 
-# moteur/commande_moteur_camera :
+##### moteur/commande_moteur_camera :
 
 lit /black_pixel_center_pos et /encodeur,
 
@@ -115,7 +115,7 @@ tourne pour ramener dx proche de 0 (deadband),
 envoie la commande I2C (0x14).
 
 
-# Choisir le bon index caméra
+### Choisir le bon index caméra
 
 Lister les devices :
 
@@ -127,7 +127,7 @@ Puis modifier dans camera_node_lisse.cpp la ligne :
 
 (en 0 ou 1 typiquement selon votre /dev/videoX)
 
-# Compilation avec Docker + QEMU
+### Compilation avec Docker + QEMU
 
 On utilise un Docker + QEMU pour émuler une architecture aarch64.
 
@@ -141,17 +141,21 @@ Puis copier sur la Raspberry avec:
 
 `scp -r ws_implem_pi  nom_utilisateur@adresse_ip:/home/ubuntu/`
 
-### I.3 Cablage
+### Cablage
 
-Veuillez vous réferez au cablage sur la photo ci-dessus.
+Veuillez vous réferez au cablage sur la photo ci-dessus :
 
-### I.4 Structure des dossiers
+<p align="center">
+  <img src="cablage_projet_implem.png" width="500">
+</p>
+
+### Structure des dossiers
 
 Vous devez copier le dépôt gitlab sur votre ordinateur avec :
 
-git clone https://gitlabsu.sorbonne-universite.fr/Ilyes.Elotreuch/projet-implementation-fatah-ilyes.git
+`git clone https://gitlabsu.sorbonne-universite.fr/Ilyes.Elotreuch/projet-implementation-fatah-ilyes.git`
 
-### I.5 Installation sur votre ordinateur
+### Installation sur votre ordinateur
 
 Deux workspace ros2 sont à votre disposition : 
 
@@ -159,7 +163,7 @@ Deux workspace ros2 sont à votre disposition :
     - ws_implem_pi : contient les noeuds à lancer sur votre Raspberry Pi
 
 
-### I.6 Architecture du code
+### Architecture du code
 
 <p align="center">
   <img src="architecture_projet_implem_2.png" width="500">
