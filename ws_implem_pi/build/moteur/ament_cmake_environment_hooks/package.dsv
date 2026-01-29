@@ -1,0 +1,4 @@
+source;share/moteur/local_setup.bash
+source;share/moteur/local_setup.dsv
+source;share/moteur/local_setup.sh
+source;share/moteur/local_setup.zsh

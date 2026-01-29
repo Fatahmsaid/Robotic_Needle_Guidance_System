@@ -1,0 +1,17 @@
+/home/fatah/ws_implem/install/i2c_implem/lib/i2c_implem/i2c_node
+/home/fatah/ws_implem/install/i2c_implem/lib/i2c_implem/test1
+/home/fatah/ws_implem/install/i2c_implem/share/ament_index/resource_index/package_run_dependencies/i2c_implem
+/home/fatah/ws_implem/install/i2c_implem/share/ament_index/resource_index/parent_prefix_path/i2c_implem
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/environment/ament_prefix_path.sh
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/environment/ament_prefix_path.dsv
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/environment/path.sh
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/environment/path.dsv
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/local_setup.bash
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/local_setup.sh
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/local_setup.zsh
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/local_setup.dsv
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/package.dsv
+/home/fatah/ws_implem/install/i2c_implem/share/ament_index/resource_index/packages/i2c_implem
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/cmake/i2c_implemConfig.cmake
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/cmake/i2c_implemConfig-version.cmake
+/home/fatah/ws_implem/install/i2c_implem/share/i2c_implem/package.xml

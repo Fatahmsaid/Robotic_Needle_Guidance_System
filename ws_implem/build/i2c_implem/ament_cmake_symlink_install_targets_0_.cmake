@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/fatah/ws_implem/build/i2c_implem/i2c_node" "/home/fatah/ws_implem/build/i2c_implem/test1" "TARGETS" "i2c_node" "test1" "DESTINATION" "lib/i2c_implem")

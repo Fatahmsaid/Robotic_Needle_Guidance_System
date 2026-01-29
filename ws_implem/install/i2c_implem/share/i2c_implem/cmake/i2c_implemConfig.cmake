@@ -1,0 +1,1 @@
+/home/fatah/ws_implem/build/i2c_implem/ament_cmake_core/i2c_implemConfig.cmake

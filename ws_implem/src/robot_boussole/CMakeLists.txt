@@ -1,0 +1,46 @@
+cmake_minimum_required(VERSION 3.8)
+project(robot_boussole)
+
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+# les dépendances nécessaires tkt
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(robot_state_publisher REQUIRED)
+find_package(ros2_control REQUIRED)
+find_package(ros2_controllers REQUIRED)
+find_package(xacro REQUIRED)
+find_package(std_msgs REQUIRED)
+
+add_executable(encoder_to_needle_node src/encoder_to_needle_node.cpp)
+ament_target_dependencies(encoder_to_needle_node rclcpp std_msgs)
+
+add_executable(valeur_nord_to_nord_node src/valeur_nord_to_nord_node.cpp)
+ament_target_dependencies(valeur_nord_to_nord_node rclcpp std_msgs)
+
+install(TARGETS
+  encoder_to_needle_node
+  valeur_nord_to_nord_node
+  DESTINATION lib/${PROJECT_NAME})
+  
+install(
+  DIRECTORY
+    urdf
+    launch
+    config
+  DESTINATION share/${PROJECT_NAME}
+)
+
+
+
+
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  set(ament_cmake_copyright_FOUND TRUE)
+  set(ament_cmake_cpplint_FOUND TRUE)
+  ament_lint_auto_find_test_dependencies()
+endif()
+
+ament_package()

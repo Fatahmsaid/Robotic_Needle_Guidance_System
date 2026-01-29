@@ -1,0 +1,11 @@
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/uninstall.dir
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/i2c_implem_uninstall.dir
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/i2c_node.dir
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/test1.dir
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/test.dir
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/edit_cache.dir
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/rebuild_cache.dir
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/list_install_components.dir
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/install.dir
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/install/local.dir
+/home/fatah/ws_implem/build/i2c_implem/CMakeFiles/install/strip.dir

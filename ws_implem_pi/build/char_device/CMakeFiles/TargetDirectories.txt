@@ -1,0 +1,10 @@
+/ws_implem_pi/build/char_device/CMakeFiles/uninstall.dir
+/ws_implem_pi/build/char_device/CMakeFiles/char_device_uninstall.dir
+/ws_implem_pi/build/char_device/CMakeFiles/gpio_counter_reel_node_nv.dir
+/ws_implem_pi/build/char_device/CMakeFiles/test.dir
+/ws_implem_pi/build/char_device/CMakeFiles/edit_cache.dir
+/ws_implem_pi/build/char_device/CMakeFiles/rebuild_cache.dir
+/ws_implem_pi/build/char_device/CMakeFiles/list_install_components.dir
+/ws_implem_pi/build/char_device/CMakeFiles/install.dir
+/ws_implem_pi/build/char_device/CMakeFiles/install/local.dir
+/ws_implem_pi/build/char_device/CMakeFiles/install/strip.dir

@@ -1,0 +1,8 @@
+source;share/char_device/hook/cmake_prefix_path.ps1
+source;share/char_device/hook/cmake_prefix_path.dsv
+source;share/char_device/hook/cmake_prefix_path.sh
+source;share/char_device/local_setup.bash
+source;share/char_device/local_setup.dsv
+source;share/char_device/local_setup.ps1
+source;share/char_device/local_setup.sh
+source;share/char_device/local_setup.zsh

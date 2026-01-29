@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="cylinder_platform">
+
+  <!-- Paramètres -->
+  <xacro:property name="platform_size" value="1.0"/>
+  <xacro:property name="platform_height" value="0.1"/>
+  <xacro:property name="cylinder_radius" value="0.15"/>
+  <xacro:property name="cylinder_height" value="0.5"/>
+
+  <!-- Matériaux pour la visualisation -->
+  <material name="blue">
+    <color rgba="0 0 0.8 1"/>
+  </material>
+  
+  <material name="red">
+    <color rgba="0.8 0 0 1"/>
+  </material>
+
+  <material name="grey">
+    <color rgba="0.5 0.5 0.5 1"/>
+  </material>
+
+  <!-- Lien fixe au sol (world) -->
+  <link name="world"/>
+
+  <!-- Plateforme carrée -->
+  <link name="platform">
+    <visual>
+      <geometry>
+        <box size="${platform_size} ${platform_size} ${platform_height}"/>
+      </geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${platform_size} ${platform_size} ${platform_height}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="10.0"/>
+      <inertia ixx="1.67" ixy="0.0" ixz="0.0" iyy="1.67" iyz="0.0" izz="1.67"/>
+    </inertial>
+  </link>
+
+  <!-- Joint fixe entre le monde et la plateforme -->
+  <joint name="world_to_platform" type="fixed">
+    <parent link="world"/>
+    <child link="platform"/>
+    <origin xyz="0 0 ${platform_height/2}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Cylindre mobile -->
+  <link name="cylinder">
+    <visual>
+      <geometry>
+        <cylinder radius="${cylinder_radius}" length="${cylinder_height}"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="${cylinder_radius}" length="${cylinder_height}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.05" ixy="0.0" ixz="0.0" iyy="0.05" iyz="0.0" izz="0.0225"/>
+    </inertial>
+  </link>
+
+  <!-- Joint prismatique X (déplacement horizontal) -->
+  <joint name="cylinder_x_joint" type="prismatic">
+    <parent link="platform"/>
+    <child link="cylinder_x_slider"/>
+    <origin xyz="0 0 ${platform_height/2}" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="${-platform_size/2 + cylinder_radius}" 
+           upper="${platform_size/2 - cylinder_radius}" 
+           effort="100.0" 
+           velocity="1.0"/>
+  </joint>
+
+  <!-- Lien intermédiaire pour le slider X -->
+  <link name="cylinder_x_slider">
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <!-- Joint prismatique Y (déplacement vertical sur la plateforme) -->
+  <joint name="cylinder_y_joint" type="prismatic">
+    <parent link="cylinder_x_slider"/>
+    <child link="cylinder"/>
+    <origin xyz="0 0 ${cylinder_height/2}" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="${-platform_size/2 + cylinder_radius}" 
+           upper="${platform_size/2 - cylinder_radius}" 
+           effort="100.0" 
+           velocity="1.0"/>
+  </joint>
+
+  <!-- ROS2 Control -->
+  <ros2_control name="CylinderPlatformSystem" type="system">
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+    
+    <joint name="cylinder_x_joint">
+      <command_interface name="position">
+        <param name="min">${-platform_size/2 + cylinder_radius}</param>
+        <param name="max">${platform_size/2 - cylinder_radius}</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    
+    <joint name="cylinder_y_joint">
+      <command_interface name="position">
+        <param name="min">${-platform_size/2 + cylinder_radius}</param>
+        <param name="max">${platform_size/2 - cylinder_radius}</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+</robot>

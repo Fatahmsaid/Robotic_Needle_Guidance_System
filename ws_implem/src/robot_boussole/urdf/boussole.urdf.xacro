@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<robot name="robot_boussole" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  
+  <!-- World -->
+  <link name="world"/>
+  
+  <!-- Base fixe -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.5" length="0.2"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.6 0.6 0.6 1.0"/>
+      </material>
+    </visual>
+  </link>
+  
+  <!-- Aiguille -->
+  <link name="needle_link">
+    <visual>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry>
+        <box size="1.0 0.02 0.02"/>
+      </geometry>
+      <material name="green">
+        <color rgba="0.2 1.0 0.2 1.0"/>
+      </material>
+    </visual>
+  </link>
+  
+  <!-- Nord -->
+  <link name="nord_link">
+    <visual>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <geometry>
+        <box size="1.0 0.01 0.01"/>
+      </geometry>
+      <material name="red">
+        <color rgba="1.0 0.0 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  
+  <!-- Articulation world -> base_link -->
+  <joint name="base_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  
+  <!-- Articulation base_link -> needle_link -->
+  <joint name="needle_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="needle_link"/>
+    <origin xyz="0 0 0.2" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="5.0" velocity="5.0"/>
+  </joint>
+  
+  <!-- Articulation base_link -> nord_link -->
+  <joint name="nord_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="nord_link"/>
+    <origin xyz="0 0 0.21" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="5.0" velocity="5.0"/>
+  </joint>
+  
+  <!-- ros2_control -->
+  <ros2_control name="CompassSystem" type="system">
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+    <joint name="needle_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="nord_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+</robot>

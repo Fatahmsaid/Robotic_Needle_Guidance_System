@@ -1,0 +1,11 @@
+/ws_implem_pi/build/boussole/CMakeFiles/uninstall.dir
+/ws_implem_pi/build/boussole/CMakeFiles/boussole_uninstall.dir
+/ws_implem_pi/build/boussole/CMakeFiles/compass_node.dir
+/ws_implem_pi/build/boussole/CMakeFiles/compass_unsmoth_node.dir
+/ws_implem_pi/build/boussole/CMakeFiles/test.dir
+/ws_implem_pi/build/boussole/CMakeFiles/edit_cache.dir
+/ws_implem_pi/build/boussole/CMakeFiles/rebuild_cache.dir
+/ws_implem_pi/build/boussole/CMakeFiles/list_install_components.dir
+/ws_implem_pi/build/boussole/CMakeFiles/install.dir
+/ws_implem_pi/build/boussole/CMakeFiles/install/local.dir
+/ws_implem_pi/build/boussole/CMakeFiles/install/strip.dir

@@ -1,0 +1,1 @@
+/home/fatah/ws_implem/build/camera/ament_cmake_environment_hooks/local_setup.zsh

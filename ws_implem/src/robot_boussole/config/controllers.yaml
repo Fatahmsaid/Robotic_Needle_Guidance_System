@@ -1,0 +1,29 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    
+    # Broadcaster pour publier l'état de tous les joints
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    
+    # Contrôleur pour l'aiguille mobile
+    needle_controller:
+      type: forward_command_controller/ForwardCommandController
+    
+    # Contrôleur pour l'indicateur nord
+    nord_controller:
+      type: forward_command_controller/ForwardCommandController
+
+# Configuration du contrôleur de l'aiguille
+needle_controller:
+  ros__parameters:
+    joints:
+      - needle_joint
+    interface_name: position
+
+# Configuration du contrôleur de l'indicateur nord
+nord_controller:
+  ros__parameters:
+    joints:
+      - nord_joint
+    interface_name: position

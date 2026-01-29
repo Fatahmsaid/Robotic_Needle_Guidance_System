@@ -1,0 +1,88 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-76590113b9226dc7a656.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "robot_boussole",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "encoder_to_needle_node::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-encoder_to_needle_node-b41179e36086655b4f17.json",
+					"name" : "encoder_to_needle_node",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "robot_boussole_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-robot_boussole_uninstall-88e8929ee55cb16e0c5a.json",
+					"name" : "robot_boussole_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-e09e4ea114ad82755316.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "valeur_nord_to_nord_node::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-valeur_nord_to_nord_node-575d8751b2c0f56f9de3.json",
+					"name" : "valeur_nord_to_nord_node",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/fatah/ws_implem/build/robot_boussole",
+		"source" : "/home/fatah/ws_implem/src/robot_boussole"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

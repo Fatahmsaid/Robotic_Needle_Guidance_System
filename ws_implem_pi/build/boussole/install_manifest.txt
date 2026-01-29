@@ -1,0 +1,17 @@
+/ws_implem_pi/install/boussole/lib/boussole/compass_node
+/ws_implem_pi/install/boussole/lib/boussole/compass_unsmoth_node
+/ws_implem_pi/install/boussole/share/ament_index/resource_index/package_run_dependencies/boussole
+/ws_implem_pi/install/boussole/share/ament_index/resource_index/parent_prefix_path/boussole
+/ws_implem_pi/install/boussole/share/boussole/environment/ament_prefix_path.sh
+/ws_implem_pi/install/boussole/share/boussole/environment/ament_prefix_path.dsv
+/ws_implem_pi/install/boussole/share/boussole/environment/path.sh
+/ws_implem_pi/install/boussole/share/boussole/environment/path.dsv
+/ws_implem_pi/install/boussole/share/boussole/local_setup.bash
+/ws_implem_pi/install/boussole/share/boussole/local_setup.sh
+/ws_implem_pi/install/boussole/share/boussole/local_setup.zsh
+/ws_implem_pi/install/boussole/share/boussole/local_setup.dsv
+/ws_implem_pi/install/boussole/share/boussole/package.dsv
+/ws_implem_pi/install/boussole/share/ament_index/resource_index/packages/boussole
+/ws_implem_pi/install/boussole/share/boussole/cmake/boussoleConfig.cmake
+/ws_implem_pi/install/boussole/share/boussole/cmake/boussoleConfig-version.cmake
+/ws_implem_pi/install/boussole/share/boussole/package.xml
