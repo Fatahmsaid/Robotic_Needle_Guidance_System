@@ -1,0 +1,17 @@
+package.xml
+setup.cfg
+setup.py
+../../build/launcher_pi/launcher_pi.egg-info/PKG-INFO
+../../build/launcher_pi/launcher_pi.egg-info/SOURCES.txt
+../../build/launcher_pi/launcher_pi.egg-info/dependency_links.txt
+../../build/launcher_pi/launcher_pi.egg-info/requires.txt
+../../build/launcher_pi/launcher_pi.egg-info/top_level.txt
+../../build/launcher_pi/launcher_pi.egg-info/zip-safe
+launch/lancer_boussole_1s.launch.py
+launch/lancer_boussole_2s.launch.py
+launch/lancer_camera.launch.py
+launcher_pi/__init__.py
+resource/launcher_pi
+test/test_copyright.py
+test/test_flake8.py
+test/test_pep257.py

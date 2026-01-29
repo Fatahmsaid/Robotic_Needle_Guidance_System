@@ -1,0 +1,17 @@
+/ws_implem_pi/install/camera/lib/camera/camera_node
+/ws_implem_pi/install/camera/lib/camera/camera_node_lisse
+/ws_implem_pi/install/camera/share/ament_index/resource_index/package_run_dependencies/camera
+/ws_implem_pi/install/camera/share/ament_index/resource_index/parent_prefix_path/camera
+/ws_implem_pi/install/camera/share/camera/environment/ament_prefix_path.sh
+/ws_implem_pi/install/camera/share/camera/environment/ament_prefix_path.dsv
+/ws_implem_pi/install/camera/share/camera/environment/path.sh
+/ws_implem_pi/install/camera/share/camera/environment/path.dsv
+/ws_implem_pi/install/camera/share/camera/local_setup.bash
+/ws_implem_pi/install/camera/share/camera/local_setup.sh
+/ws_implem_pi/install/camera/share/camera/local_setup.zsh
+/ws_implem_pi/install/camera/share/camera/local_setup.dsv
+/ws_implem_pi/install/camera/share/camera/package.dsv
+/ws_implem_pi/install/camera/share/ament_index/resource_index/packages/camera
+/ws_implem_pi/install/camera/share/camera/cmake/cameraConfig.cmake
+/ws_implem_pi/install/camera/share/camera/cmake/cameraConfig-version.cmake
+/ws_implem_pi/install/camera/share/camera/package.xml

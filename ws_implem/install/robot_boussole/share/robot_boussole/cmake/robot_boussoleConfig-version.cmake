@@ -1,0 +1,1 @@
+/home/fatah/ws_implem/build/robot_boussole/ament_cmake_core/robot_boussoleConfig-version.cmake

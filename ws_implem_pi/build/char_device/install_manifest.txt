@@ -1,0 +1,16 @@
+/ws_implem_pi/install/char_device/lib/char_device/gpio_counter_reel_node_nv
+/ws_implem_pi/install/char_device/share/ament_index/resource_index/package_run_dependencies/char_device
+/ws_implem_pi/install/char_device/share/ament_index/resource_index/parent_prefix_path/char_device
+/ws_implem_pi/install/char_device/share/char_device/environment/ament_prefix_path.sh
+/ws_implem_pi/install/char_device/share/char_device/environment/ament_prefix_path.dsv
+/ws_implem_pi/install/char_device/share/char_device/environment/path.sh
+/ws_implem_pi/install/char_device/share/char_device/environment/path.dsv
+/ws_implem_pi/install/char_device/share/char_device/local_setup.bash
+/ws_implem_pi/install/char_device/share/char_device/local_setup.sh
+/ws_implem_pi/install/char_device/share/char_device/local_setup.zsh
+/ws_implem_pi/install/char_device/share/char_device/local_setup.dsv
+/ws_implem_pi/install/char_device/share/char_device/package.dsv
+/ws_implem_pi/install/char_device/share/ament_index/resource_index/packages/char_device
+/ws_implem_pi/install/char_device/share/char_device/cmake/char_deviceConfig.cmake
+/ws_implem_pi/install/char_device/share/char_device/cmake/char_deviceConfig-version.cmake
+/ws_implem_pi/install/char_device/share/char_device/package.xml

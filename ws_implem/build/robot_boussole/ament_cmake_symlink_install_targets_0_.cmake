@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/fatah/ws_implem/build/robot_boussole/encoder_to_needle_node" "/home/fatah/ws_implem/build/robot_boussole/valeur_nord_to_nord_node" "TARGETS" "encoder_to_needle_node" "valeur_nord_to_nord_node" "DESTINATION" "lib/robot_boussole")

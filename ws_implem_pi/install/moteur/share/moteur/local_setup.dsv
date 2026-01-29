@@ -1,0 +1,2 @@
+source;share/moteur/environment/ament_prefix_path.sh
+source;share/moteur/environment/path.sh

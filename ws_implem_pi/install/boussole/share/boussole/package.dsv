@@ -1,0 +1,8 @@
+source;share/boussole/hook/cmake_prefix_path.ps1
+source;share/boussole/hook/cmake_prefix_path.dsv
+source;share/boussole/hook/cmake_prefix_path.sh
+source;share/boussole/local_setup.bash
+source;share/boussole/local_setup.dsv
+source;share/boussole/local_setup.ps1
+source;share/boussole/local_setup.sh
+source;share/boussole/local_setup.zsh

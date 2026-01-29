@@ -1,0 +1,9 @@
+/home/fatah/ws_implem/build/cylinder_platform_control/CMakeFiles/uninstall.dir
+/home/fatah/ws_implem/build/cylinder_platform_control/CMakeFiles/cylinder_platform_control_uninstall.dir
+/home/fatah/ws_implem/build/cylinder_platform_control/CMakeFiles/test.dir
+/home/fatah/ws_implem/build/cylinder_platform_control/CMakeFiles/edit_cache.dir
+/home/fatah/ws_implem/build/cylinder_platform_control/CMakeFiles/rebuild_cache.dir
+/home/fatah/ws_implem/build/cylinder_platform_control/CMakeFiles/list_install_components.dir
+/home/fatah/ws_implem/build/cylinder_platform_control/CMakeFiles/install.dir
+/home/fatah/ws_implem/build/cylinder_platform_control/CMakeFiles/install/local.dir
+/home/fatah/ws_implem/build/cylinder_platform_control/CMakeFiles/install/strip.dir

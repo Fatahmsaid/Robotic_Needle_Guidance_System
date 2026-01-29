@@ -1,0 +1,97 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-3260841187dfa9c9fd8c.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "compteur",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "affichage_compteur_reel_node::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-affichage_compteur_reel_node-87d09644220054cc40f6.json",
+					"name" : "affichage_compteur_reel_node",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "affichage_compteur_reel_node_v3::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-affichage_compteur_reel_node_v3-52b240bb17a9fc574852.json",
+					"name" : "affichage_compteur_reel_node_v3",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "compteur_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-compteur_uninstall-5d99e65237add3f96c9f.json",
+					"name" : "compteur_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "encodeur_reel_node::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-encodeur_reel_node-a30b220f6822e98dc58d.json",
+					"name" : "encodeur_reel_node",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-d62ac2f576a7a48e73a1.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/ws_implem_pi/build/compteur",
+		"source" : "/ws_implem_pi/src/compteur"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

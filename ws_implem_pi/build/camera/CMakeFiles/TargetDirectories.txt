@@ -1,0 +1,11 @@
+/ws_implem_pi/build/camera/CMakeFiles/uninstall.dir
+/ws_implem_pi/build/camera/CMakeFiles/camera_uninstall.dir
+/ws_implem_pi/build/camera/CMakeFiles/camera_node.dir
+/ws_implem_pi/build/camera/CMakeFiles/camera_node_lisse.dir
+/ws_implem_pi/build/camera/CMakeFiles/test.dir
+/ws_implem_pi/build/camera/CMakeFiles/edit_cache.dir
+/ws_implem_pi/build/camera/CMakeFiles/rebuild_cache.dir
+/ws_implem_pi/build/camera/CMakeFiles/list_install_components.dir
+/ws_implem_pi/build/camera/CMakeFiles/install.dir
+/ws_implem_pi/build/camera/CMakeFiles/install/local.dir
+/ws_implem_pi/build/camera/CMakeFiles/install/strip.dir

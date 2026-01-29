@@ -1,0 +1,11 @@
+/home/fatah/ws_implem/build/camera/CMakeFiles/uninstall.dir
+/home/fatah/ws_implem/build/camera/CMakeFiles/camera_uninstall.dir
+/home/fatah/ws_implem/build/camera/CMakeFiles/camera_node.dir
+/home/fatah/ws_implem/build/camera/CMakeFiles/camera_node_lisse.dir
+/home/fatah/ws_implem/build/camera/CMakeFiles/test.dir
+/home/fatah/ws_implem/build/camera/CMakeFiles/edit_cache.dir
+/home/fatah/ws_implem/build/camera/CMakeFiles/rebuild_cache.dir
+/home/fatah/ws_implem/build/camera/CMakeFiles/list_install_components.dir
+/home/fatah/ws_implem/build/camera/CMakeFiles/install.dir
+/home/fatah/ws_implem/build/camera/CMakeFiles/install/local.dir
+/home/fatah/ws_implem/build/camera/CMakeFiles/install/strip.dir

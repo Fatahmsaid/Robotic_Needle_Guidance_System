@@ -1,0 +1,4 @@
+source;share/compteur/local_setup.bash
+source;share/compteur/local_setup.dsv
+source;share/compteur/local_setup.sh
+source;share/compteur/local_setup.zsh

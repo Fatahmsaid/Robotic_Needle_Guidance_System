@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/fatah/ws_implem/build/camera/camera_node" "/home/fatah/ws_implem/build/camera/camera_node_lisse" "TARGETS" "camera_node" "camera_node_lisse" "DESTINATION" "lib/camera")

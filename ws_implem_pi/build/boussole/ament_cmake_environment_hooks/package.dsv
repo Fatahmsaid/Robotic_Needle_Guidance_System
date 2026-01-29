@@ -1,0 +1,4 @@
+source;share/boussole/local_setup.bash
+source;share/boussole/local_setup.dsv
+source;share/boussole/local_setup.sh
+source;share/boussole/local_setup.zsh

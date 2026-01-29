@@ -1,0 +1,17 @@
+/home/fatah/ws_implem/install/camera/lib/camera/camera_node
+/home/fatah/ws_implem/install/camera/lib/camera/camera_node_lisse
+/home/fatah/ws_implem/install/camera/share/ament_index/resource_index/package_run_dependencies/camera
+/home/fatah/ws_implem/install/camera/share/ament_index/resource_index/parent_prefix_path/camera
+/home/fatah/ws_implem/install/camera/share/camera/environment/ament_prefix_path.sh
+/home/fatah/ws_implem/install/camera/share/camera/environment/ament_prefix_path.dsv
+/home/fatah/ws_implem/install/camera/share/camera/environment/path.sh
+/home/fatah/ws_implem/install/camera/share/camera/environment/path.dsv
+/home/fatah/ws_implem/install/camera/share/camera/local_setup.bash
+/home/fatah/ws_implem/install/camera/share/camera/local_setup.sh
+/home/fatah/ws_implem/install/camera/share/camera/local_setup.zsh
+/home/fatah/ws_implem/install/camera/share/camera/local_setup.dsv
+/home/fatah/ws_implem/install/camera/share/camera/package.dsv
+/home/fatah/ws_implem/install/camera/share/ament_index/resource_index/packages/camera
+/home/fatah/ws_implem/install/camera/share/camera/cmake/cameraConfig.cmake
+/home/fatah/ws_implem/install/camera/share/camera/cmake/cameraConfig-version.cmake
+/home/fatah/ws_implem/install/camera/share/camera/package.xml

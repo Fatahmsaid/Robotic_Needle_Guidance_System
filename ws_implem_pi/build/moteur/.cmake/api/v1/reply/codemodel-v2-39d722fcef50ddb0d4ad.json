@@ -1,0 +1,106 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-ae0a99bf4937c9cc8fb1.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.15"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "moteur",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "commande_moteur_boussole_1s::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-commande_moteur_boussole_1s-f95eb44cb269e5f60813.json",
+					"name" : "commande_moteur_boussole_1s",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "commande_moteur_boussole_2s::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-commande_moteur_boussole_2s-258330a4cdd8c2702b19.json",
+					"name" : "commande_moteur_boussole_2s",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "commande_moteur_boussole_pulsion::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-commande_moteur_boussole_pulsion-d0fab6ea8113611ebeeb.json",
+					"name" : "commande_moteur_boussole_pulsion",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "commande_moteur_camera::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-commande_moteur_camera-cda3124f7de473911189.json",
+					"name" : "commande_moteur_camera",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "moteur_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-moteur_uninstall-70476c4ee3be37aeae0c.json",
+					"name" : "moteur_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-bb1338f6ba6e46b00602.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/ws_implem_pi/build/moteur",
+		"source" : "/ws_implem_pi/src/moteur"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

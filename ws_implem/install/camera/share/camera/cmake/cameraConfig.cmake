@@ -1,0 +1,1 @@
+/home/fatah/ws_implem/build/camera/ament_cmake_core/cameraConfig.cmake
