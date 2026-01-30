@@ -103,7 +103,7 @@ private:
 
         // LISSAGE (moyenne des 5 dernières valeurs)
 
-/*
+
 	heading_buffer_.push_back(heading);
 	if (heading_buffer_.size() > 5)
     		heading_buffer_.pop_front();
@@ -131,7 +131,7 @@ private:
 	} else {
     		heading_smooth = heading;
 		}
-*/
+
 
 
 
@@ -173,7 +173,7 @@ private:
 
 
     
-
+/*
     heading_buffer_.push_back(heading);
     if (heading_buffer_.size() > 5)
         heading_buffer_.pop_front();
@@ -190,7 +190,7 @@ private:
     float heading_smooth = atan2(sum_sin, sum_cos) * 180.0f / M_PI;
 
     if (heading_smooth < 0){
-        heading_smooth += 360.0f;}
+        heading_smooth += 360.0f;}*/
 
 
 
