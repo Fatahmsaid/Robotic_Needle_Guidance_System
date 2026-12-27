@@ -1,187 +1,339 @@
-This repository contains the code for a robotic prototype based on a Raspberry Pi 3B+.
+# Robotic Needle Guidance System
 
-The project aims to implement a complete needle-guidance robot, including sensor readings (IMU + encoder), motor control via I2C, and two guidance modes:
+This repository contains the implementation of a robotic needle-guidance prototype based on a **Raspberry Pi 3B+** and **ROS 2 Jazzy**.
 
-Compass Mode: controls the orientation of a needle connected to a shaft/motor, pointing it towards the North measured by the IMU.
-Camera Mode: controls the orientation of a needle towards a black target detected in the image (centering).
-Hardware
-Electronics
-Raspberry Pi 3B+ (Ubuntu 24.04 Server)
-Grove Base Hat (Grove shield for Raspberry Pi)
-Grove I2C 2x DC Motor Driver (I2C address used in the code: 0x14, bus /dev/i2c-1)
-Grove 9-DOF IMU (magnetometer + accelerometer used for North detection)
-USB camera (pan/tilt)
-Motorization
-30:1 FIT0481 geared DC motor with encoder (compass/camera motor)
-Encoder GPIO
+The system controls the orientation of a motorized needle using two guidance modes:
 
-In the current code (compteur node), the two encoder channels are read using libgpiod on:
+- **Compass Mode:** Aligns the needle with the North direction measured by an IMU.
+- **Camera Mode:** Aligns the needle with a black target detected by a USB camera.
 
-gpiochip0, line 5 = A
-gpiochip0, line 6 = B
-Software Dependencies
-Requirements
-Ubuntu 24.04 + ROS 2 Jazzy
-Tools:
-python3-colcon-common-extensions
-i2c-tools, libi2c-dev
-libgpiod-dev, gpiod
-libopencv-dev (for the camera package)
-Quick Installation (on the Raspberry Pi)
-bash
+The project includes sensor acquisition, image processing, encoder feedback, motor control, and ROS 2 communication.
+
+## 1. System Architecture
+
+The system is divided into two ROS 2 workspaces:
+
+- `ws_implem/`: Nodes intended to run on a computer for simulation and development.
+- `ws_implem_pi/`: Nodes intended to run directly on the Raspberry Pi to interface with the hardware.
+
+The main components are:
+
+- **IMU:** Measures the magnetic heading.
+- **Encoder:** Measures the motor shaft rotation.
+- **USB Camera:** Detects the black target.
+- **Motor Driver:** Controls the DC motor through I2C.
+- **Raspberry Pi:** Executes the hardware control nodes.
+
+![System Architecture](architecture_projet_implem_2.png)
+
+### Hardware Components
+
+| Component | Description |
+|---|---|
+| Raspberry Pi 3B+ | Main embedded computer |
+| Grove Base Hat | Grove expansion board |
+| Grove I2C DC Motor Driver | Motor control (I2C address: `0x14`) |
+| Grove 9-DOF IMU | Magnetometer and accelerometer |
+| USB Camera | Target detection |
+| FIT0481 DC Motor | 30:1 geared motor with encoder |
+
+### Electrical Wiring
+
+The motor encoder is read in quadrature mode using `libgpiod`:
+
+| Encoder Signal | GPIO Chip | Line |
+|---|---|---|
+| Channel A | `gpiochip0` | 5 |
+| Channel B | `gpiochip0` | 6 |
+
+The motor driver communicates through I2C on `/dev/i2c-1`.
+
+![Electrical Wiring](cablage_projet_implementation.jpeg)
+
+## 2. Software Requirements
+
+The project uses the following environment:
+
+- Ubuntu 24.04
+- ROS 2 Jazzy
+- Python 3
+- C++17 (depending on the package configuration)
+- Docker and QEMU (for ARM64 cross-platform builds)
+
+### Dependencies
+
+Install the required system packages:
+
+```bash
 sudo apt update
+
 sudo apt install -y \
-  python3-colcon-common-extensions \
-  i2c-tools libi2c-dev \
-  libgpiod-dev gpiod \
-  libopencv-dev
+    python3-colcon-common-extensions \
+    i2c-tools \
+    libi2c-dev \
+    libgpiod-dev \
+    gpiod \
+    libopencv-dev
+```
 
-Raspberry Pi Setup (I2C + Permissions)
-1) Enable I2C
+## 3. Raspberry Pi Configuration
 
-Check that the bus exists:
+### 3.1 Enable I2C
 
+Check that the I2C bus is available:
+
+```bash
 ls -l /dev/i2c-1
+```
 
-2) Scan the motor driver address (expected: 14):
+Scan the I2C bus to detect the motor driver:
 
+```bash
 sudo i2cdetect -y 1
+```
 
-3) GPIO Access (libgpiod)
+The expected motor driver address is `0x14` (displayed as `14` by `i2cdetect`).
 
-Depending on your configuration, you will either need to:
+### 3.2 GPIO and I2C Permissions
 
-Run the nodes using sudo, or add your user to the appropriate groups (example):
+GPIO and I2C access may require additional permissions.
 
+One option is to add the current user to the appropriate groups:
+
+```bash
 sudo usermod -aG gpio,i2c $USER
+```
 
-Then log out and log back in (or reboot).
+Log out and log back in, or reboot the Raspberry Pi, for the changes to take effect.
 
-Usage
-Mode 1: Compass (North Orientation)
-What the compass/compass_node mode does:
-Initializes the IMU.
-Calibrates the magnetometer for approximately 10 seconds ("perform a figure-eight motion").
-Publishes a heading in degrees on /valeur_nord (Float32).
+Depending on the system configuration, running the nodes with elevated privileges may also be necessary.
 
-compteur/affichage_compteur_reel_node_v3:
+## 4. Installation and Compilation
 
-Reads the encoder in quadrature mode.
-Publishes an angle (0→360) on /encodeur (Float32).
-moteur/commande_moteur_boussole_*:
-Reads /valeur_nord and /encodeur.
-Sends an I2C command to the motor driver (0x14) to rotate the motor until the target tolerance is reached.
-Mode 2: Camera (Black Target Centering)
-What the camera/camera_node_lisse node does:
-Opens a camera (currently cap_.open(2)).
-Detects dark pixels (thresholding + morphological operations).
-Calculates the center of mass.
-Publishes [dx, dy] on /black_pixel_center_pos (Int32MultiArray).
-Applies smoothing using a moving average.
-moteur/commande_moteur_camera:
-Reads /black_pixel_center_pos and /encodeur.
-Rotates the motor to bring dx close to 0 (deadband).
-Sends the I2C command (0x14).
-Choosing the Correct Camera Index
+### 4.1 Clone the Repository
 
-List the available devices:
+```bash
+git clone https://github.com/Fatahmsaid/projet_implem.git
+cd projet_implem
+```
 
-v4l2-ctl --list-devices
+### 4.2 Build the ROS 2 Workspaces
 
-Then modify the following line in camera_node_lisse.cpp:
+Two workspaces are provided:
 
-cap_.open(2);
+| Workspace | Purpose |
+|---|---|
+| `ws_implem` | Computer-side simulation and development |
+| `ws_implem_pi` | Raspberry Pi hardware implementation |
 
-(typically set it to 0 or 1, depending on your /dev/videoX device).
+To build the computer workspace:
 
-Compilation Using Docker + QEMU
-
-We use Docker + QEMU to emulate an aarch64 architecture.
-
-A Dockerfile is provided to create a ROS 2 Jazzy ARM64 image with the required dependencies (gpiod, I2C, OpenCV).
-
-Build the project on your computer using the Dockerfile.
-
-Then connect to the same Wi-Fi network as the Raspberry Pi.
-
-Copy the project to the Raspberry Pi using:
-
-scp -r ws_implem_pi username@ip_address:/home/ubuntu/
-
-Directory Structure
-
-Clone the GitLab repository to your computer using:
-
-git clone https://gitlabsu.sorbonne-universite.fr/Ilyes.Elotreuch/projet-implementation-fatah-ilyes.git
-
-Installation on Your Computer
-
-Two ROS 2 workspaces are available:
-
-ws_implem: contains the nodes to be launched on your computer.
-ws_implem_pi: contains the nodes to be launched on your Raspberry Pi.
-Code Architecture
-
-<p align="center">
-<img src="architecture_projet_implem_2.png" width="500">
-</p>
-
-II. Usage – Robot – Compass
-On the Computer (Simulation)
-
-Step 1: cd ws_implem
-
-Step 2: Source the ROS 2 environment and the workspace:
+```bash
+cd ws_implem
 
 source /opt/ros/jazzy/setup.bash
 
-source install/setup.bash
+colcon build
+```
 
-Step 3: Launch the simulation:
+To build the Raspberry Pi workspace:
+
+```bash
+cd ws_implem_pi
+
+source /opt/ros/jazzy/setup.bash
+
+colcon build
+```
+
+### 4.3 ARM64 Cross-Compilation with Docker and QEMU
+
+Docker and QEMU can be used to emulate an ARM64 environment and build the project for the Raspberry Pi.
+
+A Dockerfile is provided to create a ROS 2 Jazzy ARM64 environment with the required dependencies, including GPIO, I2C, and OpenCV libraries.
+
+Once the project has been built, connect the computer and Raspberry Pi to the same network and transfer the workspace:
+
+```bash
+scp -r ws_implem_pi username@ip_address:/home/ubuntu/
+```
+
+Replace `username` and `ip_address` with the Raspberry Pi credentials and network address.
+
+## 5. Operating Modes
+
+### 5.1 Compass Mode – North Orientation
+
+This mode controls the motorized needle to align it with magnetic North.
+
+**Control pipeline:**
+
+1. The IMU initializes and calibrates the magnetometer for approximately 10 seconds. During calibration, move the sensor in a figure-eight pattern.
+2. The compass node publishes the measured heading on `/valeur_nord`.
+3. The encoder node reads the motor position in quadrature mode and publishes its angular position on `/encodeur`.
+4. The motor controller compares the target heading with the current encoder position.
+5. An I2C command is sent to the motor driver (`0x14`) to correct the needle orientation.
+
+**Main ROS 2 nodes:**
+
+| Node | Function |
+|---|---|
+| `compass_node` | IMU initialization, calibration, and heading estimation |
+| `affichage_compteur_reel_node_v3` | Encoder acquisition and angular position estimation |
+| `commande_moteur_boussole_*` | Motor control and orientation correction |
+
+**ROS 2 topics:**
+
+| Topic | Message Type | Description |
+|---|---|---|
+| `/valeur_nord` | `Float32` | Measured magnetic heading (degrees) |
+| `/encodeur` | `Float32` | Motor angular position (0–360°) |
+
+### 5.2 Camera Mode – Black Target Centering
+
+This mode controls the needle orientation to align it with a black target detected by the USB camera.
+
+**Control pipeline:**
+
+1. The camera node acquires images from the USB camera.
+2. Dark pixels are detected using image thresholding and morphological operations.
+3. The center of mass of the detected region is calculated.
+4. The target position is published as a pixel offset on `/black_pixel_center_pos`.
+5. A moving average filter smooths the measurements.
+6. The motor controller uses the horizontal offset (`dx`) and encoder feedback to align the needle with the target.
+7. The motor driver receives the corresponding I2C commands.
+
+**Main ROS 2 nodes:**
+
+| Node | Function |
+|---|---|
+| `camera_node_lisse` | Black target detection, center-of-mass estimation, and smoothing |
+| `affichage_compteur_reel_node_v3` | Encoder acquisition |
+| `commande_moteur_camera` | Motor control based on camera feedback |
+
+**ROS 2 topics:**
+
+| Topic | Message Type | Description |
+|---|---|---|
+| `/black_pixel_center_pos` | `Int32MultiArray` | Target pixel offset `[dx, dy]` |
+| `/encodeur` | `Float32` | Motor angular position (0–360°) |
+
+### 5.3 Camera Device Configuration
+
+To identify the available camera devices:
+
+```bash
+v4l2-ctl --list-devices
+```
+
+Then modify the camera index in `camera_node_lisse.cpp`:
+
+```cpp
+cap_.open(2);
+```
+
+Change the index according to the available `/dev/videoX` device (typically `0` or `1`).
+
+## 6. Running the Application
+
+### 6.1 Compass Mode
+
+**On the Computer (Simulation)**
+
+Navigate to the computer workspace:
+
+```bash
+cd ws_implem
+
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
 
 ros2 launch robot_boussole display.launch.py
+```
 
-On the Raspberry Pi
+**On the Raspberry Pi (Hardware)**
 
-Step 1: cd ws_implem_pi
+Navigate to the Raspberry Pi workspace:
 
-Step 2: Source the ROS 2 environment and the workspace:
+```bash
+cd ws_implem_pi
 
 source /opt/ros/jazzy/setup.bash
-
 source install/setup.bash
-
-Step 3: Launch the compass mode:
 
 ros2 launch launcher_pi lancer_boussole_1s.launch.py
+```
 
-III. Usage – Robot – Camera
-On the Computer (Simulation)
+### 6.2 Camera Mode
 
-Step 1: cd ws_implem
+**On the Computer (Simulation and Camera Processing)**
 
-Step 2: Source the ROS 2 environment and the workspace:
+Start the simulation:
+
+```bash
+cd ws_implem
 
 source /opt/ros/jazzy/setup.bash
-
 source install/setup.bash
-
-Step 3: Launch the simulation:
 
 ros2 launch robot_boussole display.launch.py
+```
 
-Step 4: Run the camera node:
+In another terminal, launch the camera node:
 
-ros2 run camera camera_node_lisse.launch.py
-
-On the Raspberry Pi
-
-Step 1: Source the ROS 2 environment and the workspace:
-
+```bash
 source /opt/ros/jazzy/setup.bash
-
 source install/setup.bash
 
-Step 2: Launch the camera mode:
+ros2 run camera camera_node_lisse
+```
+
+**On the Raspberry Pi (Hardware)**
+
+```bash
+cd ws_implem_pi
+
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
 
 ros2 launch launcher_pi lancer_camera.launch.py
+```
+
+## 7. Repository Structure
+
+```text
+projet_implem/
+│
+├── ws_implem/
+│   └── ROS 2 workspace for computer-side simulation
+│
+├── ws_implem_pi/
+│   └── ROS 2 workspace for Raspberry Pi hardware
+│
+├── architecture_projet_implem_2.png
+│   └── System architecture diagram
+│
+├── cablage_projet_implementation.jpeg
+│   └── Electrical wiring diagram
+│
+├── .gitignore
+└── README.md
+```
+
+## 8. Troubleshooting
+
+| Issue | Possible solution |
+|---|---|
+| `/dev/i2c-1` not found | Enable I2C on the Raspberry Pi |
+| Motor driver not detected | Check wiring and run `sudo i2cdetect -y 1` |
+| GPIO permission denied | Check user groups or execution permissions |
+| Camera not detected | Run `v4l2-ctl --list-devices` and update the camera index |
+| ROS 2 package not found | Source the ROS 2 environment and workspace |
+| Build errors | Check dependencies and ensure the correct architecture is used |
+
+---
+
+**Project:** Robotic Needle Guidance System  
+**Platform:** Raspberry Pi 3B+  
+**Middleware:** ROS 2 Jazzy  
+**Programming Languages:** C++, Python
