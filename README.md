@@ -48,8 +48,6 @@ The motor encoder is read in quadrature mode using `libgpiod`:
 
 The motor driver communicates through I2C on `/dev/i2c-1`.
 
-![Electrical Wiring](cablage_projet_implementation.jpeg)
-
 ## 2. Software Requirements
 
 The project uses the following environment:
